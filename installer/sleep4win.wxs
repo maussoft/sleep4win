@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSI definition, built with wixl (msitools) by release.sh:
+  wixl -a x64 -D Version=x.y.z -D FileVersion=x.y.z.b -D ExePath=... -D IconPath=... -o out.msi sleep4win.wxs
+  It installs per user, without admin rights, into %LOCALAPPDATA%\Programs\sleep4win.
+  The UpgradeCode must never change, so new versions replace old ones.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="sleep4win" Language="1033" Version="$(var.Version)"
+           Manufacturer="Maussoft B.V." UpgradeCode="2CF1DB97-B3E8-44EB-9E51-2EAC405EBAB2">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
+             Description="sleep4win $(var.Version)" Comments="Shows when and why Windows sleeps, and keeps it awake"/>
+    <Media Id="1" Cabinet="sleep4win.cab" EmbedCab="yes"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of sleep4win is already installed."/>
+
+    <Icon Id="sleep4win.ico" SourceFile="$(var.IconPath)"/>
+    <Property Id="ARPPRODUCTICON" Value="sleep4win.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/maussoft/sleep4win"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsFolder" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="sleep4win">
+            <!-- Per-user components need a registry key path, not the file. -->
+            <Component Id="MainExecutable" Guid="*" Win64="yes">
+              <!-- The version must be set: an unversioned file never replaces
+                   the versioned exe of the old install during an upgrade, and
+                   removing the old version then deletes it. -->
+              <File Id="sleep4win.exe" Name="sleep4win.exe" Source="$(var.ExePath)"
+                    DefaultVersion="$(var.FileVersion)"/>
+              <RemoveFolder Id="RemoveInstallDir" On="uninstall"/>
+              <RegistryValue Root="HKCU" Key="Software\sleep4win" Name="exe"
+                             Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+            <!-- "sleep4win" works in the Run box and the address bar. -->
+            <Component Id="AppPath" Guid="*" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\sleep4win" Name="apppath"
+                             Type="integer" Value="1" KeyPath="yes"/>
+              <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\sleep4win.exe"
+                             Type="string" Value="[INSTALLDIR]sleep4win.exe"/>
+            </Component>
+            <!-- Windows starts sleep4win when the user signs in. The command
+                 is written here and not by the program, so that uninstalling
+                 removes it. With the autostart flag the program does not stay
+                 when "Start when I sign in" is switched off in its menu, or
+                 when the scheduled task starts it as administrator instead. -->
+            <Component Id="Autostart" Guid="*" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\sleep4win" Name="autostart"
+                             Type="integer" Value="1" KeyPath="yes"/>
+              <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                             Name="sleep4win" Type="string"
+                             Value="&quot;[INSTALLDIR]sleep4win.exe&quot; --autostart"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenuShortcut" Guid="*">
+          <Shortcut Id="sleep4winShortcut" Name="sleep4win" Description="Sleep settings, wakes and keep awake"
+                    Target="[INSTALLDIR]sleep4win.exe" WorkingDirectory="INSTALLDIR"/>
+          <RegistryValue Root="HKCU" Key="Software\sleep4win" Name="shortcut"
+                         Type="integer" Value="1" KeyPath="yes"/>
+        </Component>
+      </Directory>
+    </Directory>
+
+    <!-- Start the app when an update, or an install with the full user
+         interface, is done: not after a silent install (install4win, winget)
+         and not when it is removed. -->
+    <CustomAction Id="LaunchApp" FileKey="sleep4win.exe" ExeCommand="" Return="asyncNoWait"/>
+    <InstallExecuteSequence>
+      <Custom Action="LaunchApp" After="InstallFinalize">NOT REMOVE AND UILevel=5</Custom>
+    </InstallExecuteSequence>
+
+    <Feature Id="Main" Level="1">
+      <ComponentRef Id="MainExecutable"/>
+      <ComponentRef Id="AppPath"/>
+      <ComponentRef Id="Autostart"/>
+      <ComponentRef Id="StartMenuShortcut"/>
+    </Feature>
+  </Product>
+</Wix>

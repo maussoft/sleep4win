@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!--
+    The sleep4win icon: a crescent moon with a small star. No backdrop.
+    The shapes sit on a 16 unit grid, so they stay readable at 16 px (one
+    grid unit is one pixel there), which is the size of the icon in the
+    notification area.
+
+    This blue moon is the program, and in the notification area it means
+    that Windows will sleep on time. tools/genicon renders it to PNG, and
+    makes the amber moon (sleep4win keeps Windows awake), the red moon
+    (something else keeps it awake) and the grey moon (it never sleeps by
+    itself) from it by replacing the two colours of the gradient.
+  -->
+  <defs>
+    <linearGradient id="moon" gradientUnits="userSpaceOnUse" x1="32" y1="16" x2="224" y2="240">
+      <stop offset="0" stop-color="#7FB4FF"/>
+      <stop offset="1" stop-color="#2F6FDB"/>
+    </linearGradient>
+    <mask id="bite">
+      <rect width="256" height="256" fill="#fff"/>
+      <circle cx="184" cy="88" r="92" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g fill="url(#moon)">
+    <!-- the moon: a disc with a bite out of its upper right -->
+    <circle cx="120" cy="136" r="116" mask="url(#bite)"/>
+    <!-- a star in the bite -->
+    <path d="M216,8 L226,30 L248,40 L226,50 L216,72 L206,50 L184,40 L206,30 Z"/>
+  </g>
+</svg>

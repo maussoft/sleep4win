@@ -1,0 +1,85 @@
+{
+  "RT_GROUP_ICON": {
+    "#1": {
+      "0000": [
+        "icon.png",
+        "icon48.png",
+        "icon32.png",
+        "icon24.png",
+        "icon20.png",
+        "icon16.png"
+      ]
+    },
+    "#2": {
+      "0000": [
+        "kept48.png",
+        "kept32.png",
+        "kept24.png",
+        "kept20.png",
+        "kept16.png"
+      ]
+    },
+    "#3": {
+      "0000": [
+        "held48.png",
+        "held32.png",
+        "held24.png",
+        "held20.png",
+        "held16.png"
+      ]
+    },
+    "#4": {
+      "0000": [
+        "never48.png",
+        "never32.png",
+        "never24.png",
+        "never20.png",
+        "never16.png"
+      ]
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": {
+        "identity": {
+          "name": "sleep4win",
+          "version": ""
+        },
+        "description": "Shows when and why Windows sleeps, and keeps it awake",
+        "minimum-os": "win10",
+        "execution-level": "as invoker",
+        "ui-access": false,
+        "auto-elevate": false,
+        "dpi-awareness": "system",
+        "disable-theming": false,
+        "disable-window-filtering": false,
+        "high-resolution-scrolling-aware": false,
+        "ultra-high-resolution-scrolling-aware": false,
+        "long-path-aware": true,
+        "printer-driver-isolation": false,
+        "gdi-scaling": false,
+        "segment-heap": false,
+        "use-common-controls-v6": true
+      }
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "0.0.0.0",
+          "product_version": "0.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "FileDescription": "sleep4win",
+            "FileVersion": "0.0.0",
+            "OriginalFilename": "sleep4win.exe",
+            "ProductName": "sleep4win",
+            "ProductVersion": "0.0.0"
+          }
+        }
+      }
+    }
+  }
+}
