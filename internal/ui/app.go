@@ -4,6 +4,7 @@ package ui
 
 import (
 	"errors"
+	"log/slog"
 	"os"
 	"slices"
 	"strings"
@@ -1175,6 +1176,7 @@ func (a *App) menu(pos win.POINT) {
 }
 
 func (a *App) command(id uint16) {
+	slog.Debug("menu", "id", id)
 	switch {
 	case id >= cmdPlan && int(id-cmdPlan) < len(a.plans):
 		a.setPlan(a.plans[id-cmdPlan].GUID)
