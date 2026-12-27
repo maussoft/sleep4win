@@ -171,6 +171,9 @@ plans, power requests or graphics card counters to speak of, so most of the
 window is empty there; `--demo` fills it with made-up data, which is what
 the screenshots show. `SLEEP4WIN_THEME=dark ./run.sh` shows the dark colours.
 
+`./screenshot.sh` makes the pictures in this readme, with `--demo`
+in Wine and the title bar of Windows 11 drawn around it.
+
 `go test ./...` tests on Linux what does not need Windows: the parsing of
 the output of `powercfg` and of the event log, the estimates, the findings,
 the averages of the load and the decision to keep Windows awake.
